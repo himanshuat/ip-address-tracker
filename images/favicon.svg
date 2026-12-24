@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .fg {
+      fill: #45409C;
+    }
+    .fg-stroke {
+      stroke: #45409C;
+      fill: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .fg {
+        fill: #7D9BFF;
+      }
+      .fg-stroke {
+        stroke: #7D9BFF;
+      }
+    }
+  </style>
+  <path class="fg-stroke" stroke-width="2.3" stroke-linecap="round" d="M6.6 6.8a9.2 9.2 0 0 0 0 11.4" />
+  <path class="fg-stroke" stroke-width="2.3" stroke-linecap="round" d="M25.4 6.8a9.2 9.2 0 0 1 0 11.4" />
+  <path class="fg" fill-rule="evenodd" d="M16 4.2c-4.55 0-8.2 3.56-8.2 8.05 0 5.65 7.05 13.5 7.55 14.05a.87.87 0 0 0 1.3 0c.5-.55 7.55-8.4 7.55-14.05 0-4.49-3.65-8.05-8.2-8.05Zm0 11.35a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6Z" />
+</svg>

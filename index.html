@@ -4,12 +4,37 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" type="image/svg" sizes="32x32" href="./images/icon-location.svg">
-	<title>IP Address Tracker</title>
+	<meta name="description"
+		content="Track any IPv4 or IPv6 address to view its geographic location, UTC timezone, ISP, and live map position.">
+	<meta name="theme-color" content="#45409C">
 
-	<!-- Font Awesome Icons -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css"
-		integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc=" crossorigin="anonymous" />
+	<!-- Canonical -->
+	<link rel="canonical" href="https://himanshuat.github.io/ip-address-tracker/">
+
+	<!-- Open Graph / Social Sharing -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://himanshuat.github.io/ip-address-tracker/">
+	<meta property="og:title" content="IP Address Tracker">
+	<meta property="og:description"
+		content="Track any IPv4 or IPv6 address to view its geographic location, UTC timezone, ISP, and live map position.">
+	<meta property="og:image" content="https://himanshuat.github.io/ip-address-tracker/images/og-preview.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt"
+		content="IP Address Tracker preview showing IPv4 and IPv6 geolocation details for 8.8.8.8">
+
+	<!-- Twitter / X Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="IP Address Tracker">
+	<meta name="twitter:description"
+		content="Track any IPv4 or IPv6 address to view its geographic location, UTC timezone, ISP, and live map position.">
+	<meta name="twitter:image" content="https://himanshuat.github.io/ip-address-tracker/images/og-preview.jpg">
+	<meta name="twitter:image:alt"
+		content="IP Address Tracker preview showing IPv4 and IPv6 geolocation details for 8.8.8.8">
+
+	<link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+	<title>IP Address Tracker</title>
 
 	<!-- Rubik Font -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,70 +42,73 @@
 	<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 
 	<!-- Leaflet CSS -->
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
-		integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
-		crossorigin="" />
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+		integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
-	<!-- Leaflet CSS -->
-	<script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
-		integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
-		crossorigin=""></script>
+	<link rel="stylesheet" href="./style.css">
 
-	<link rel="stylesheet" href="style.css">
+	<!-- Leaflet JS & App Script -->
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+	<script type="module" src="./script.js"></script>
 </head>
 
 <body>
-	<main>
-		<div class="top">
+	<main class="app">
+		<header class="hero">
 			<h1 class="title">IP Address Tracker</h1>
-			<form action="/" autocomplete="off">
-				<input type="text" id="ip-input" autofocus placeholder="Search for any IP address or domain">
-				<button type="submit"><img src="images/icon-arrow.svg" alt="Submit Button"></button>
+
+			<form class="search-form" id="search-form" novalidate autocomplete="off">
+				<label class="sr-only" for="ip-input">IP address</label>
+				<div class="search-field">
+					<input type="text" id="ip-input" class="search-input" inputmode="url" spellcheck="false"
+						placeholder="Search for any IP address" aria-describedby="search-error" aria-invalid="false">
+					<button type="submit" id="search-btn" class="search-button" aria-label="Search IP address">
+						<img src="./images/icon-arrow.svg" alt="" class="search-arrow" width="11" height="14"
+							aria-hidden="true">
+					</button>
+				</div>
+				<p id="search-error" class="search-error" role="alert" aria-live="assertive" hidden></p>
 			</form>
-			<div class="info" id="info">
-				<div class="box ip-info-box">
-					<span class="field-name">ip address</span>
-					<span class="info-field" id="ip-info"></span>
-				</div>
-				<div class="box location-info-box">
-					<span class="field-name">location</span>
-					<span class="info-field" id="location-info"></span>
-				</div>
-				<div class="box timezone-info-box">
-					<span class="field-name">timezone</span>
-					<span class="info-field" id="timezone-info"></span>
-				</div>
-				<div class="box isp-info-box">
-					<span class="field-name">isp</span>
-					<span class="info-field" id="isp-info"></span>
-				</div>
-			</div>
-		</div>
-		<dialog id="modal">
-			<h2><i class="fas fa-exclamation-triangle"></i> OH SNAP</h2>
-			<p id="error-message"></p>
-			<button id="close-btn">Close</button>
-		</dialog>
-		<div id="map"></div>
+
+			<section class="info-card" id="info-card" aria-label="IP address details" aria-busy="false">
+				<dl class="info-list" aria-live="polite" aria-atomic="true">
+					<div class="info-item">
+						<dt class="info-label">IP Address</dt>
+						<dd class="info-value" id="ip-info">—</dd>
+					</div>
+					<div class="info-item">
+						<dt class="info-label">Location</dt>
+						<dd class="info-value" id="location-info">—</dd>
+					</div>
+					<div class="info-item">
+						<dt class="info-label">Timezone</dt>
+						<dd class="info-value" id="timezone-info">—</dd>
+					</div>
+					<div class="info-item">
+						<dt class="info-label">ISP</dt>
+						<dd class="info-value" id="isp-info">—</dd>
+					</div>
+				</dl>
+			</section>
+		</header>
+
+		<div id="map" class="map" role="region" aria-label="IP location map"></div>
 	</main>
-	<footer class="footer">
-		<p>Engineered with love by <a href="https://github.com/himanshuat" target="_blank">Himanshu Tegyalwar</a></p>
-		<div class="social">
-			<a href="https://www.facebook.com/himanshu.tegyalwar" aria-label="Facebook" target="_blank">
-				<i class="fab fa-facebook"></i>
-			</a>
-			<a href="https://www.instagram.com/himaanshu.at" aria-label="Instagram" target="_blank">
-				<i class="fab fa-instagram"></i>
-			</a>
-			<a href="https://twitter.com/himanshuat_" aria-label="X(formerly Twitter)" target="_blank">
-				<i class="fab fa-twitter"></i>
-			</a>
-			<a href="https://www.linkedin.com/in/himanshu-tegyalwar" aria-label="LinkedIn" target="_blank">
-				<i class="fab fa-linkedin"></i>
-			</a>
-		</div>
+
+	<footer class="attribution-badge">
+		Built by
+		<a class="attribution-link" href="https://github.com/himanshuat" target="_blank" rel="noopener noreferrer">
+			Himanshu Tegyalwar
+		</a>
 	</footer>
-	<script src="script.js"></script>
+
+	<div id="toast" class="toast" role="alert" aria-live="assertive" hidden>
+		<p id="toast-message" class="toast-message"></p>
+		<button type="button" id="toast-close" class="toast-close" aria-label="Dismiss notification">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
 </body>
 
 </html>
